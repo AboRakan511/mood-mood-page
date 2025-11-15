@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تغيير الخلفية حسب الحالة</title>
+<style>
+    body {
+        font-family: "Tahoma", sans-serif;
+        transition: background-color 0.5s ease; /* انتقال لطيف */
+        padding: 40px;
+    }
+
+    select {
+        padding: 10px;
+        font-size: 18px;
+        border-radius: 8px;
+    }
+
+    label {
+        font-size: 20px;
+        margin-left: 10px;
+    }
+</style>
+</head>
+<body>
+
+<label for="moodSelect">اختر حالتك النفسية:</label>
+<select id="moodSelect" onchange="changeMood()">
+    <option value="">-- اختر --</option>
+    <option value="happy">سعيد</option>
+    <option value="sad">حزين</option>
+    <option value="angry">غاضب</option>
+    <option value="calm">هادئ</option>
+    <option value="stressed">متوتر</option>
+    <option value="energetic">طاقة وحيوية</option>
+    <option value="romantic">رومانسي</option>
+</select>
+
+<script>
+    function changeMood() {
+        const mood = document.getElementById("moodSelect").value;
+
+        const colors = {
+            happy: "#FFF176",       // أصفر دافئ
+            sad: "#64B5F6",         // أزرق هادئ
+            angry: "#E57373",       // أحمر خفيف
+            calm: "#81C784",        // أخضر مطمئن
+            stressed: "#B0BEC5",    // رمادي فاتح
+            energetic: "#FFB74D",   // برتقالي
+            romantic: "#F48FB1"     // وردي
+        };
+
+        document.body.style.backgroundColor = colors[mood] || "white";
+    }
+</script>
+
+</body>
+</html>
